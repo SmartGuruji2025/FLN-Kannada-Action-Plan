@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartGuruji FLN Kannada Action Plan Generator (Classes 4 to 10)</title>
+<style>
+/* =========================================================
+   SmartGuruji FLN KANNADA Action Plan Generator (Class 4-10)
+   Isolated Namespace: sgkanfln26-
+   GitHub Pages & Blogger Compatible | Zero External Libraries
+   ========================================================= */
+body {
+  margin: 0;
+  padding: 0;
+  background: #f1f5f9;
+}
+
+#sgkanfln26-root {
+  --sgk-navy: #0f172a;
+  --sgk-primary: #b91c1c;
+  --sgk-accent: #d97706;
+  --sgk-green: #15803d;
+  --sgk-bg: #f8fafc;
+  --sgk-card: #ffffff;
+  --sgk-text: #1e293b;
+  --sgk-muted: #475569;
+  --sgk-border: #cbd5e1;
+  font-family: "Noto Sans Kannada", "Nirmala UI", "Tunga", "Segoe UI", Arial, sans-serif;
+  color: var(--sgk-text);
+  background: var(--sgk-bg);
+  padding: 18px;
+  line-height: 1.65;
+  box-sizing: border-box;
+  max-width: 1160px;
+  margin: 18px auto;
+  border-radius: 16px;
+}
+
+#sgkanfln26-root * { box-sizing: border-box; }
+#sgkanfln26-root h2, #sgkanfln26-root h3, #sgkanfln26-root h4 { margin: 0 0 10px; }
+
+/* HERO BANNER */
+#sgkanfln26-root .sgkanfln26-hero {
+  background: linear-gradient(135deg, var(--sgk-navy), var(--sgk-primary), var(--sgk-accent));
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 24px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+#sgkanfln26-root .sgkanfln26-hero h2 { font-size: 1.65rem; color: #ffffff; margin-bottom: 6px; font-weight: 800; }
+#sgkanfln26-root .sgkanfln26-hero p { margin: 0; font-size: 1.02rem; opacity: 0.95; }
+#sgkanfln26-root .sgkanfln26-pills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px;
+}
+#sgkanfln26-root .sgkanfln26-pill {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.32);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* PANELS */
+#sgkanfln26-root .sgkanfln26-panel {
+  background: var(--sgk-card);
+  border: 1px solid var(--sgk-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+}
+#sgkanfln26-root .sgkanfln26-panel h3 {
+  font-size: 1.15rem;
+  color: var(--sgk-navy);
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+/* FORM GRID */
+#sgkanfln26-root .sgkanfln26-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+#sgkanfln26-root .sgkanfln26-field { display: flex; flex-direction: column; }
+#sgkanfln26-root label { font-weight: 700; margin-bottom: 6px; color: var(--sgk-navy); font-size: 0.96rem; }
+#sgkanfln26-root input, #sgkanfln26-root select {
+  padding: 11px 13px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.98rem;
+  background: #ffffff;
+  color: var(--sgk-text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#sgkanfln26-root input:focus, #sgkanfln26-root select:focus {
+  border-color: var(--sgk-primary);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+}
+
+/* LO TABS */
+#sgkanfln26-root .sgkanfln26-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+#sgkanfln26-root .sgkanfln26-tab {
+  background: #f1f5f9;
+  color: var(--sgk-text);
+  border: 1.5px solid #cbd5e1;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+#sgkanfln26-root .sgkanfln26-tab:hover { background: #e2e8f0; }
+#sgkanfln26-root .sgkanfln26-tab.sgkanfln26-active {
+  background: var(--sgk-primary);
+  color: #ffffff;
+  border-color: var(--sgk-primary);
+}
+#sgkanfln26-root .sgkanfln26-lo-note {
+  padding: 14px 16px;
+  background: #fef2f2;
+  border-left: 4px solid var(--sgk-primary);
+  border-radius: 8px;
+  margin-top: 14px;
+  font-size: 0.98rem;
+}
+
+/* BUTTONS */
+#sgkanfln26-root .sgkanfln26-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+#sgkanfln26-root .sgkanfln26-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: inherit;
+  transition: opacity 0.2s, transform 0.1s;
+}
+#sgkanfln26-root .sgkanfln26-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+#sgkanfln26-root .sgkanfln26-btn-red { background: var(--sgk-primary); }
+#sgkanfln26-root .sgkanfln26-btn-green { background: var(--sgk-green); }
+#sgkanfln26-root .sgkanfln26-btn-light { background: #e2e8f0; color: var(--sgk-text); }
+#sgkanfln26-root .sgkanfln26-hidden { display: none !important; }
+
+/* OUTPUT PREVIEW */
+#sgkanfln26-root .sgkanfln26-print-area {
+  margin-top: 22px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+#sgkanfln26-root .sgkanfln26-doc-header {
+  text-align: center;
+  border-bottom: 2.5px solid var(--sgk-navy);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+#sgkanfln26-root .sgkanfln26-doc-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  background: #f1f5f9;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 0.98rem;
+  margin-top: 14px;
+  text-align: left;
+}
+#sgkanfln26-root .sgkanfln26-strategy {
+  background: #fffbeb;
+  border-left: 4px solid var(--sgk-accent);
+  padding: 13px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 0.98rem;
+}
+#sgkanfln26-root .sgkanfln26-table-wrap { overflow-x: auto; width: 100%; margin-top: 14px; }
+#sgkanfln26-root table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.96rem; }
+#sgkanfln26-root th, #sgkanfln26-root td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+#sgkanfln26-root th { background: var(--sgk-navy); color: #ffffff; font-weight: 700; }
+#sgkanfln26-root tr:nth-child(even) { background: #f8fafc; }
+#sgkanfln26-root .sgkanfln26-badge {
+  display: inline-block;
+  background: #fee2e2;
+  color: var(--sgk-primary);
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+#sgkanfln26-root .sgkanfln26-ref-box {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: #f8fafc;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 10px;
+}
+#sgkanfln26-root .sgkanfln26-ref-box ul { margin: 8px 0 0; padding-left: 22px; }
+#sgkanfln26-root .sgkanfln26-ref-box li { margin-bottom: 6px; font-size: 0.95rem; }
+#sgkanfln26-root .sgkanfln26-sign-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 12px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+#sgkanfln26-root .sgkanfln26-checklist { margin: 0; padding-left: 22px; font-size: 0.96rem; }
+#sgkanfln26-root .sgkanfln26-checklist li { margin-bottom: 7px; }
+
+@media (max-width: 768px) {
+  #sgkanfln26-root { padding: 10px; margin: 8px auto; }
+  #sgkanfln26-root .sgkanfln26-hero h2 { font-size: 1.32rem; }
+  #sgkanfln26-root .sgkanfln26-sign-row { flex-direction: column; gap: 24px; }
+}
+@media print {
+  #sgkanfln26-root .sgkanfln26-no-print { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="sgkanfln26-root">
+  <!-- HERO HEADER -->
+  <div class="sgkanfln26-hero sgkanfln26-no-print">
+    <h2>SmartGuruji — FLN ಕನ್ನಡ ಕ್ರಿಯಾ ಯೋಜನೆ ಜನರೇಟರ್</h2>
+    <p>ವಿಷಯ: ಕನ್ನಡ • ತರಗತಿ 4 ರಿಂದ 10 • ದಿನವಾರು ಮತ್ತು ಕಲಿಕಾ ಫಲ (LO) ಆಧಾರಿತ ಕ್ರಿಯಾ ಯೋಜನೆ</p>
+    <div class="sgkanfln26-pills">
+      <span class="sgkanfln26-pill">LO-1 ರಿಂದ LO-4 ಸಂಪೂರ್ಣ ವ್ಯಾಪ್ತಿ</span>
+      <span class="sgkanfln26-pill">ತರಗತಿವಾರು ವಿಭಿನ್ನ ಯೋಜನೆ</span>
+      <span class="sgkanfln26-pill">ದಿನಗಳ ಆಯ್ಕೆ (5 ರಿಂದ 30 ದಿನ)</span>
+      <span class="sgkanfln26-pill">ಸ್ವಚ್ಛ A4 PDF ಪ್ರಿಂಟ್</span>
+    </div>
+  </div>
+
+  <!-- STEP 1: DETAILS -->
+  <div class="sgkanfln26-panel sgkanfln26-no-print">
+    <h3>1. ಶಾಲೆ, ಶಿಕ್ಷಕರು, ತರಗತಿ ಮತ್ತು ಅವಧಿಯ ವಿವರಗಳು</h3>
+    <div class="sgkanfln26-grid">
+      <div class="sgkanfln26-field">
+        <label for="sgkanfln26-school">ಶಾಲೆಯ ಹೆಸರು (School Name)</label>
+        <input type="text" id="sgkanfln26-school" placeholder="ಉದಾ. ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ">
+      </div>
+      <div class="sgkanfln26-field">
+        <label for="sgkanfln26-teacher">ವಿಷಯ ಶಿಕ್ಷಕರ ಹೆಸರು (Subject Teacher)</label>
+        <input type="text" id="sgkanfln26-teacher" placeholder="ಉದಾ. ಶ್ರೀ / ಶ್ರೀಮತಿ ಶಿಕ್ಷಕರ ಹೆಸರು">
+      </div>
+      <div class="sgkanfln26-field">
+        <label for="sgkanfln26-class">ತರಗತಿ ಆಯ್ಕೆಮಾಡಿ (Class 4 to 10)</label>
+        <select id="sgkanfln26-class">
+          <option value="4">ತರಗತಿ 4 (Class 4)</option>
+          <option value="5">ತರಗತಿ 5 (Class 5)</option>
+          <option value="6" selected>ತರಗತಿ 6 (Class 6)</option>
+          <option value="7">ತರಗತಿ 7 (Class 7)</option>
+          <option value="8">ತರಗತಿ 8 (Class 8)</option>
+          <option value="9">ತರಗತಿ 9 (Class 9)</option>
+          <option value="10">ತರಗತಿ 10 (Class 10)</option>
+        </select>
+      </div>
+      <div class="sgkanfln26-field">
+        <label for="sgkanfln26-days">ದಿನಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ (Select Days)</label>
+        <select id="sgkanfln26-days">
+          <option value="5">5 ದಿನಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ</option>
+          <option value="10">10 ದಿನಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ</option>
+          <option value="15" selected>15 ದಿನಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ</option>
+          <option value="20">20 ದಿನಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ</option>
+          <option value="30">30 ದಿನಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ</option>
+        </select>
+      </div>
+      <div class="sgkanfln26-field">
+        <label for="sgkanfln26-from">ದಿನಾಂಕದಿಂದ (From Date)</label>
+        <input type="date" id="sgkanfln26-from">
+      </div>
+      <div class="sgkanfln26-field">
+        <label for="sgkanfln26-to">ದಿನಾಂಕದವರೆಗೆ (To Date)</label>
+        <input type="date" id="sgkanfln26-to">
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: LEARNING OUTCOME TABS -->
+  <div class="sgkanfln26-panel sgkanfln26-no-print">
+    <h3>2. ಕಲಿಕಾ ಫಲ (Learning Outcome) ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಕ್ರಿಯಾ ಯೋಜನೆ ತಯಾರಿಸಿ</h3>
+    <div id="sgkanfln26-loTabs" class="sgkanfln26-tabs"></div>
+    <div id="sgkanfln26-loDesc" class="sgkanfln26-lo-note">ಮೇಲಿನ ಟ್ಯಾಬ್‌ಗಳಿಂದ ಕಲಿಕಾ ಫಲವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</div>
+    <div class="sgkanfln26-actions">
+      <button type="button" class="sgkanfln26-btn sgkanfln26-btn-red" onclick="sgkanfln26_generatePlan()">ದಿನವಾರು ಕ್ರಿಯಾ ಯೋಜನೆ ತಯಾರಿಸಿ</button>
+      <button type="button" class="sgkanfln26-btn sgkanfln26-btn-green" onclick="sgkanfln26_printPlan()">Print / Save Action Plan PDF</button>
+      <button type="button" class="sgkanfln26-btn sgkanfln26-btn-light" onclick="sgkanfln26_reset()">ಮರುಹೊಂದಿಸಿ (Reset)</button>
+    </div>
+  </div>
+
+  <!-- OUTPUT AREA -->
+  <div id="sgkanfln26-plan-wrap" class="sgkanfln26-print-area sgkanfln26-hidden">
+    <div id="sgkanfln26-plan-content"></div>
+  </div>
+
+  <!-- TEACHER GUIDELINES -->
+  <div class="sgkanfln26-panel sgkanfln26-no-print">
+    <h3>3. FLN ಕನ್ನಡ ಶಿಕ್ಷಕರಿಗೆ ಮಾರ್ಗದರ್ಶಿ ಸೂಚನೆಗಳು</h3>
+    <ul class="sgkanfln26-checklist">
+      <li><b>ಕಲಿಕಾ ಮಟ್ಟದ ಗುಂಪುಗಳು (Ability Grouping):</b> 4 ರಿಂದ 10ನೇ ತರಗತಿಯಲ್ಲಿ ಇನ್ನೂ <b>LO-1</b> (ಅಕ್ಷರ, ಕಾಗುಣಿತ, ಒತ್ತಕ್ಷರ, ಪದ, ವಾಕ್ಯ ಓದು) ಸಾಧಿಸದ ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಗುರುತಿಸಿ, ಮೊದಲು LO-1 ರ ಅಭ್ಯಾಸ ನೀಡಬೇಕು.</li>
+      <li><b>ಹಂತವಾರು ಪ್ರಗತಿ:</b> ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಕ್ರಮವಾಗಿ <b>LO-1 (ಸರಾಗ ಓದು)</b> &rarr; <b>LO-2 (ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು)</b> &rarr; <b>LO-3 (ಸ್ವತಃ 3-5 ವಾಕ್ಯ ಬರೆಯುವುದು)</b> &rarr; <b>LO-4 (ದಿನನಿತ್ಯದ ಕನ್ನಡ ಸಂವಹನ)</b> ಕಡೆಗೆ ಕೊಂಡೊಯ್ಯಬೇಕು.</li>
+      <li><b>ಮೌಖಿಕ ಅಭ್ಯಾಸ:</b> ಪ್ರತಿ ಹಂತದಲ್ಲೂ ಮೌಖಿಕ (Oral) ಚಟುವಟಿಕೆಗಳಿಗೆ ಹೆಚ್ಚಿನ ಆದ್ಯತೆ ನೀಡಿ ವಿದ್ಯಾರ್ಥಿಗಳ ಆತ್ಮವಿಶ್ವಾಸ ಹೆಚ್ಚಿಸಬೇಕು.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ---------- FORCE ENGLISH NUMERALS (0-9) ---------- */
+  function toEngNums(str) {
+    if (!str) return "";
+    const kn = ["೦", "೧", "೨", "೩", "೪", "೫", "೬", "೭", "೮", "೯"];
+    return String(str).replace(/[೦-೯]/g, m => kn.indexOf(m));
+  }
+
+  /* ---------- LEARNING OUTCOMES METADATA (FROM UPLOADED IMAGES) ---------- */
+  const LOs = {
+    lo1: {
+      short: "LO-1: ಓದುವ ಹಂತ (ಅಕ್ಷರ-ಪ್ಯಾರಾ)",
+      title: "FLN LO-1: ವಾಕ್ಯ/ಪ್ಯಾರಾವನ್ನು ಸರಾಗವಾಗಿ ಅರ್ಥಸಹಿತ ಓದಿ, ಅರ್ಥವನ್ನು ಹೇಳುವರು.",
+      stages: "ಅಕ್ಷರ ಹಂತ (ಸ್ವರ, ವ್ಯಂಜನ, ಕಾಗುಣಿತ, ಒತ್ತಕ್ಷರ, ಮೌಖಿಕ 3-6) -> ಪದ ಹಂತ (2/3/4 ಅಕ್ಷರ, ಸಜಾತಿ/ವಿಜಾತಿ ಒತ್ತಕ್ಷರ, ಮೌಖಿಕ 8-10) -> ವಾಕ್ಯ ಹಂತ (3-5 ಪದ, ಮೌಖಿಕ 12-13) -> ಪ್ಯಾರಾ ಹಂತ (3-5 ವಾಕ್ಯ, ಮೌಖಿಕ 15-16)",
+      goal: "ಸ್ವರ, ವ್ಯಂಜನ, ಕಾಗುಣಿತ, ಸಜಾತಿ ಹಾಗೂ ವಿಜಾತಿ ಒತ್ತಕ್ಷರಗಳ ಮೂಲಕ ಪದ, ವಾಕ್ಯ ಮತ್ತು ಪ್ಯಾರಾವನ್ನು ಸರಾಗವಾಗಿ ಓದುವ ಸಾಮರ್ಥ್ಯ ಬೆಳೆಸುವುದು."
+    },
+    lo2: {
+      short: "LO-2: ಉತ್ತರಿಸುವ ಹಂತ",
+      title: "FLN LO-2: ಓದಿದ ವಿಷಯವನ್ನು ಅರ್ಥೈಸಿಕೊಂಡು, ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವರು (ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ).",
+      stages: "ಉತ್ತರಿಸುವ ಹಂತ: ಯಾರು? | ಏನು? | ಎಲ್ಲಿ? | ಏಕೆ? | ಮೌಖಿಕವಾಗಿ (3-6)",
+      goal: "ಓದಿದ ಪಠ್ಯ ಅಥವಾ ಕಥೆಯ ಅರ್ಥವನ್ನು ಗ್ರಹಿಸಿ, 'ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ' ಪ್ರಶ್ನೆಗಳಿಗೆ ಮೌಖಿಕವಾಗಿ ಮತ್ತು ಲಿಖಿತವಾಗಿ ಉತ್ತರಿಸುವುದು."
+    },
+    lo3: {
+      short: "LO-3: ಬರೆಯುವ ಹಂತ",
+      title: "FLN LO-3: ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಸ್ವತಃ ಬರೆಯುವರು (3-5 ವಾಕ್ಯಗಳು).",
+      stages: "ಬರೆಯುವ ಹಂತ: ಸ್ವತಃ 1 ವಾಕ್ಯ -> ಸ್ವತಃ 2 ವಾಕ್ಯ -> ಸ್ವತಃ 3-5 ವಾಕ್ಯ | ಮೌಖಿಕವಾಗಿ (8-10)",
+      goal: "ವಿದ್ಯಾರ್ಥಿಗಳು ತಮ್ಮ ಆಲೋಚನೆಗಳನ್ನು ಸರಿಯಾದ ಪದಜೋಡಣೆ ಮತ್ತು ವಿರಾಮಚಿಹ್ನೆಗಳೊಂದಿಗೆ ಸ್ವತಃ 3 ರಿಂದ 5 ಸರಳ ವಾಕ್ಯಗಳಲ್ಲಿ ಬರೆಯುವಂತೆ ಮಾಡುವುದು."
+    },
+    lo4: {
+      short: "LO-4: ಮಾತನಾಡುವ & ಬಳಸುವ ಹಂತ",
+      title: "FLN LO-4: ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಕನ್ನಡ ಭಾಷೆಯನ್ನು ಮಾತನಾಡುವರು ಹಾಗೂ ಬಳಸುವರು.",
+      stages: "ಮಾತನಾಡುವ ಹಾಗೂ ಬಳಸುವ ಹಂತ: ಕೇಳಿದಾಗ ಮಾತ್ರ ಮಾತನಾಡುವರು -> ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಮಾತನಾಡುವರು | ಹೇಳಿದಾಗ ಮಾತ್ರ ಬಳಸುವರು -> ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಬಳಸುವರು",
+      goal: "ತರಗತಿ, ಮನೆ, ಮಾರುಕಟ್ಟೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಸನ್ನಿವೇಶಗಳಲ್ಲಿ ಸ್ಪಷ್ಟ, ಆತ್ಮವಿಶ್ವಾಸದ ಕನ್ನಡ ಸಂವಹನ ಬೆಳೆಸುವುದು."
+    }
+  };
+
+  const loKeys = ["lo1", "lo2", "lo3", "lo4"];
+
+  /* ---------- 15 DETAILED ACTIVITIES PER LO ---------- */
+  const activitiesDB = {
+    lo1: [
+      ["ಸ್ವರಗಳ ಪರಿಚಯ ಮತ್ತು ಉಚ್ಚಾರಣೆ", "ಅ ರಿಂದ ಅಃ ವರೆಗಿನ ಸ್ವರಗಳನ್ನು ಸ್ಪಷ್ಟ ಉಚ್ಚಾರಣೆಯೊಂದಿಗೆ ಗುರುತಿಸುವುದು ಹಾಗೂ ಹಾಡಿನ ಮೂಲಕ ಅಭ್ಯಾಸ.", "ವರ್ಣಮಾಲೆ ಚಾರ್ಟ್", "ಸ್ವರ ಗುರುತಿಸುವಿಕೆ"],
+      ["ವ್ಯಂಜನಗಳ ಗುರುತಿಸುವಿಕೆ", "ಕ ರಿಂದ ಳ ವರೆಗಿನ ವ್ಯಂಜನಗಳನ್ನು ಫ್ಲ್ಯಾಶ್‌ಕಾರ್ಡ್ ಮೂಲಕ ಗುರುತಿಸಿ ಓದುವುದು ಮತ್ತು ಬರೆಯುವುದು.", "ಅಕ್ಷರ ಕಾರ್ಡ್‌ಗಳು", "ಅಕ್ಷರ ನಿಖರತೆ"],
+      ["ಕಾಗುಣಿತದ ಅಭ್ಯಾಸ", "ಸ್ವರಚಿಹ್ನೆಗಳನ್ನು (ತಲೆಕಟ್ಟು, ದೀರ್ಘ, ಗುಡಿಸು, ಕೊಂಬು) ಸೇರಿಸಿ ಕಾಗುಣಿತ ರಚಿಸುವ ಮತ್ತು ಓದುವ ಅಭ್ಯಾಸ.", "ಕಾಗುಣಿತ ಪಟ್ಟಿ", "ಕಾಗುಣಿತ ಜ್ಞಾನ"],
+      ["ಒತ್ತಕ್ಷರಗಳ ಪ್ರಾಥಮಿಕ ಪರಿಚಯ", "ಅಕ್ಷರಗಳ ಕೆಳಗೆ ಬರುವ ಒತ್ತಕ್ಷರಗಳ ಆಕಾರ ಮತ್ತು ಉಚ್ಚಾರಣೆಯನ್ನು ಕಪ್ಪುಹಲಗೆಯ ಮೇಲೆ ವಿವರಿಸುವುದು.", "ಒತ್ತಕ್ಷರ ಚಾರ್ಟ್", "ಒತ್ತಕ್ಷರ ಗುರುತು"],
+      ["ಅಕ್ಷರ ಹಂತ - ಮೌಖಿಕ ಅಭ್ಯಾಸ (3-6)", "ಅಕ್ಷರ, ಕಾಗುಣಿತ ಮತ್ತು ಒತ್ತಕ್ಷರಗಳ ಧ್ವನಿ ಗುರುತಿಸುವ 3 ರಿಂದ 6 ಮೌಖಿಕ ಪ್ರಶ್ನೆಗಳ ಅಭ್ಯಾಸ.", "ಮೌಖಿಕ ಕಾರ್ಡ್", "ಮೌಖಿಕ (3-6)"],
+      ["ಒತ್ತಕ್ಷರ ರಹಿತ ಪದಗಳು (2/3/4 ಅಕ್ಷರ)", "ಮನೆ, ಮರ, ಕಮಲ, ಅರಸ, ಅರಮನೆ ಮುಂತಾದ ಒತ್ತಕ್ಷರ ರಹಿತ 2, 3, 4 ಅಕ್ಷರಗಳ ಪದಗಳ ಓದು.", "ಪದ ಕಾರ್ಡ್‌ಗಳು", "ಸರಳ ಪದ ಓದು"],
+      ["ಸಜಾತಿ ಒತ್ತಕ್ಷರ ಸಹಿತ ಪದಗಳು", "ಅಮ್ಮ, ಅಪ್ಪ, ಅಕ್ಕ, ಅಣ್ಣ, ಕಲ್ಲು, ಹಣ್ಣು ಮುಂತಾದ ಸಜಾತಿ ಒತ್ತಕ್ಷರ ಪದಗಳ ಸ್ಪಷ್ಟ ಓದು.", "ಫ್ಲ್ಯಾಶ್‌ಕಾರ್ಡ್", "ಸಜಾತಿ ಒತ್ತಕ್ಷರ"],
+      ["ವಿಜಾತಿ ಒತ್ತಕ್ಷರ ಸಹಿತ ಪದಗಳು", "ಪುಸ್ತಕ, ಶಾಲೆ, ಚಂದ್ರ, ವಸ್ತ್ರ, ವಿದ್ಯೆ ಮುಂತಾದ ವಿಜಾತಿ ಒತ್ತಕ್ಷರ ಪದಗಳನ್ನು ಬಿಡಿಸಿ ಓದುವ ಅಭ್ಯಾಸ.", "ಪದ ಪಟ್ಟಿಗಳು", "ವಿಜಾತಿ ಒತ್ತಕ್ಷರ"],
+      ["ಪದ ಹಂತ - ಮೌಖಿಕ ಅಭ್ಯಾಸ (8-10)", "ಚಿತ್ರ ತೋರಿಸಿ ಪದ ಹೇಳಿಸುವುದು ಮತ್ತು 8-10 ಪದಗಳ ಅರ್ಥವನ್ನು ಮೌಖಿಕವಾಗಿ ತಿಳಿಸುವುದು.", "ಚಿತ್ರ-ಪದ ಕಾರ್ಡ್", "ಮೌಖಿಕ (8-10)"],
+      ["ಒತ್ತಕ್ಷರ ರಹಿತ ಸರಳ ವಾಕ್ಯಗಳು", "3 ರಿಂದ 5 ಪದಗಳ ಒತ್ತಕ್ಷರ ರಹಿತ ವಾಕ್ಯಗಳನ್ನು (ಉದಾ: 'ರಾಮ ಕಾಡಿಗೆ ಹೋದನು.') ಸರಾಗವಾಗಿ ಓದುವುದು.", "ವಾಕ್ಯ ಪಟ್ಟಿಗಳು", "ವಾಕ್ಯ ಓದು"],
+      ["ಒತ್ತಕ್ಷರ ಸಹಿತ ಸರಳ ವಾಕ್ಯಗಳು", "3 ರಿಂದ 5 ಪದಗಳ ಒತ್ತಕ್ಷರ ಸಹಿತ ವಾಕ್ಯಗಳನ್ನು ವಿರಾಮಚಿಹ್ನೆ ಗಮನಿಸಿ ಸ್ಪಷ್ಟವಾಗಿ ಓದುವುದು.", "ಪಠ್ಯಪುಸ್ತಕ", "ಸ್ಪಷ್ಟ ಉಚ್ಚಾರಣೆ"],
+      ["ವಾಕ್ಯ ಹಂತ - ಮೌಖಿಕ ಅಭ್ಯಾಸ (12-13)", "ಓದಿದ ಸರಳ ವಾಕ್ಯದ ಅರ್ಥವನ್ನು ತಮ್ಮ ಸ್ವಂತ ಮಾತುಗಳಲ್ಲಿ ವಿವರಿಸುವ ಮೌಖಿಕ ಅಭ್ಯಾಸ.", "ವಾಕ್ಯ ಕಾರ್ಡ್", "ಮೌಖಿಕ (12-13)"],
+      ["ಒತ್ತಕ್ಷರ ರಹಿತ ಪ್ಯಾರಾ ಓದು (3-5 ವಾಕ್ಯ)", "3 ರಿಂದ 5 ವಾಕ್ಯಗಳಿರುವ ಒತ್ತಕ್ಷರ ರಹಿತ ಸಣ್ಣ ಪ್ಯಾರಾವನ್ನು ನಿಲ್ಲದೆ ಓದುವ ಅಭ್ಯಾಸ.", "ಕಥಾ ಕಾರ್ಡ್", "ಓದಿನ ವೇಗ"],
+      ["ಒತ್ತಕ್ಷರ ಸಹಿತ ಪ್ಯಾರಾ ಓದು (3-5 ವಾಕ್ಯ)", "3 ರಿಂದ 5 ವಾಕ್ಯಗಳಿರುವ ಒತ್ತಕ್ಷರ ಸಹಿತ ಪ್ಯಾರಾವನ್ನು ಅರ್ಥಸಹಿತವಾಗಿ ಓದಿ ಸಾರಾಂಶ ಹೇಳುವುದು.", "ಸಣ್ಣ ಕಥೆ ಪುಸ್ತಕ", "ಮೌಖಿಕ (15-16)"],
+      ["LO-1 ಸಮಗ್ರ ಓದಿನ ಮೌಲ್ಯಮಾಪನ", "ಅಕ್ಷರ, ಪದ, ವಾಕ್ಯ ಮತ್ತು ಪ್ಯಾರಾ ಹಂತಗಳಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಯ ವೈಯಕ್ತಿಕ ಓದಿನ ಪ್ರಗತಿ ಪರಿಶೀಲನೆ.", "ಮೌಲ್ಯಮಾಪನ ಪಟ್ಟಿ", "LO-1 ಸಾಧನೆ"]
+    ],
+    lo2: [
+      ["'ಯಾರು?' (ಪಾತ್ರ ಗುರುತಿಸುವಿಕೆ)", "ಸಣ್ಣ ಕಥೆಯನ್ನು ಓದಿ, ಕಥೆಯಲ್ಲಿರುವ ಮುಖ್ಯ ವ್ಯಕ್ತಿ ಅಥವಾ ಪ್ರಾಣಿ 'ಯಾರು?' ಎಂದು ಗುರುತಿಸುವುದು.", "ಕಥಾ ಕಾರ್ಡ್", "ಪಾತ್ರ ಗ್ರಹಿಕೆ"],
+      ["ಚಿತ್ರ ನೋಡಿ 'ಯಾರು?' ಪ್ರಶ್ನೆ", "ಶಾಲೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆಯ ಚಿತ್ರ ತೋರಿಸಿ 'ತರಕಾರಿ ಮಾರುವವರು ಯಾರು?', 'ಓದುತ್ತಿರುವವರು ಯಾರು?' ಕೇಳುವುದು.", "ಚಿತ್ರ ಚಾರ್ಟ್", "ವೀಕ್ಷಣಾ ಶಕ್ತಿ"],
+      ["'ಏನು?' (ಮುಖ್ಯ ಘಟನೆ)", "4 ಸಾಲಿನ ಪ್ಯಾರಾ ಓದಿ, 'ಇಲ್ಲಿ ಏನು ನಡೆಯಿತು?' ಎಂಬುದನ್ನು ಗುರುತಿಸಿ ಹೇಳುವ ಅಭ್ಯಾಸ.", "ಪಠ್ಯಪುಸ್ತಕ ಪ್ಯಾರಾ", "ಘಟನೆ ಗ್ರಹಿಕೆ"],
+      ["ಕ್ರಿಯೆಗಳನ್ನು ಗುರುತಿಸುವುದು ('ಏನು?')", "ವಾಕ್ಯಗಳಲ್ಲಿ ಪಾತ್ರಗಳು ಏನು ಕೆಲಸ ಮಾಡಿದವು ಎಂಬುದನ್ನು ಪಟ್ಟಿ ಮಾಡುವ ಚಟುವಟಿಕೆ.", "ಕಪ್ಪುಹಲಗೆ", "ಅರ್ಥಗ್ರಹಣ"],
+      ["'ಎಲ್ಲಿ?' (ಸ್ಥಳ ಮತ್ತು ಸಂದರ್ಭ)", "ಪ್ಯಾರಾ ಓದಿ, ಘಟನೆ ನಡೆದ ಸ್ಥಳ (ಕಾಡು, ಊರು, ಶಾಲೆ, ನದಿ) ಯಾವುದು ಎಂದು ಅಂಡರ್‌ಲೈನ್ ಮಾಡುವುದು.", "ಪ್ಯಾರಾ ಕಾರ್ಡ್", "ಸ್ಥಳ ಗುರುತು"],
+      ["ಪರಿಸರ ಆಧಾರಿತ 'ಎಲ್ಲಿ?' ಪ್ರಶ್ನೆಗಳು", "ಶಾಲಾ ಆವರಣ ಅಥವಾ ನಕ್ಷೆ ಆಧರಿಸಿ 'ಎಲ್ಲಿ?' ಎಂಬ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವ ಮೌಖಿಕ ಅಭ್ಯಾಸ.", "ಶಾಲಾ ನಕ್ಷೆ", "ಸಂದರ್ಭ ಜ್ಞಾನ"],
+      ["'ಏಕೆ?' (ಕಾರಣ ಮತ್ತು ಪರಿಣಾಮ)", "'ರಾಜು ಛತ್ರಿ ಏಕೆ ತೆಗೆದುಕೊಂಡನು?' ಎಂಬಂತಹ ಕಾರಣ-ಪರಿಣಾಮ ವಾಕ್ಯಗಳನ್ನು ಜೋಡಿಸುವುದು.", "ಕಾರಣ-ಪರಿಣಾಮ ಕಾರ್ಡ್", "ತಾರ್ಕಿಕ ಚಿಂತನೆ"],
+      ["ಕಥೆಗಳಲ್ಲಿ 'ಏಕೆ?' ಹುಡುಕಾಟ", "ಪಂಚತಂತ್ರದ ಸಣ್ಣ ಕಥೆ ಓದಿ, ಪಾತ್ರವು ಆ ನಿರ್ಧಾರವನ್ನು ಏಕೆ ತೆಗೆದುಕೊಂಡಿತು ಎಂದು ಚರ್ಚಿಸುವುದು.", "ಕಥಾ ಪುಸ್ತಕ", "ಅನುಮಾನ ಶಕ್ತಿ"],
+      ["4 ಪ್ರಶ್ನೆಗಳ ಶೋಧಕ ಕಾರ್ಯಹಾಳೆ", "ಒಂದು ಪ್ಯಾರಾ ನೀಡಿ 'ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ' ಎಂಬ 4 ಕಾಲಂಗಳಲ್ಲಿ ಉತ್ತರ ಬರೆಯಿಸುವುದು.", "ಕಾರ್ಯಹಾಳೆ", "ಸಮಗ್ರ ಗ್ರಹಿಕೆ"],
+      ["ಮೌಖಿಕ ಪ್ರಶ್ನೋತ್ತರ ಅಭ್ಯಾಸ (3-6)", "ಶಿಕ್ಷಕರು ಪ್ಯಾರಾ ಓದಿದ ನಂತರ ವಿದ್ಯಾರ್ಥಿಗಳು 3 ರಿಂದ 6 ಪ್ರಶ್ನೆಗಳಿಗೆ ಮೌಖಿಕವಾಗಿ ಉತ್ತರಿಸುವುದು.", "ಶ್ರವಣ ಪಠ್ಯ", "ಮೌಖಿಕ (3-6)"],
+      ["ಸುದ್ದಿ ಮತ್ತು ಪ್ರಕಟಣೆ ಓದು", "ದಿನಪತ್ರಿಕೆಯ ಸಣ್ಣ ಸುದ್ದಿ ಅಥವಾ ಶಾಲಾ ಪ್ರಕಟಣೆ ಓದಿ 4 ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಹುಡುಕುವುದು.", "ಪತ್ರಿಕಾ ತುಣುಕು", "ವ್ಯಾವಹಾರಿಕ ಓದು"],
+      ["ಜೋಡಿ ಪ್ರಶ್ನೆ-ಉತ್ತರ ಆಟ", "ಇಬ್ಬರು ವಿದ್ಯಾರ್ಥಿಗಳ ಜೋಡಿ ಮಾಡಿ, ಒಬ್ಬರು ಪ್ಯಾರಾ ಓದುವುದು ಮತ್ತು ಇನ್ನೊಬ್ಬರು ಪ್ರಶ್ನೆ ಕೇಳುವುದು.", "ಜೋಡಿ ಕಾರ್ಡ್", "ಸಹಪಾಠಿ ಕಲಿಕೆ"],
+      ["ಸ್ವತಃ ಪ್ರಶ್ನೆ ತಯಾರಿಸುವುದು", "ಕೊಟ್ಟಿರುವ ಪ್ಯಾರಾಗೆ ವಿದ್ಯಾರ್ಥಿಗಳೇ ಸ್ವತಃ 'ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ' ಪ್ರಶ್ನೆಗಳನ್ನು ರಚಿಸುವುದು.", "ನೋಟ್‌ಬುಕ್", "ಪ್ರಶ್ನೆ ರಚನೆ"],
+      ["ಅಪರಿಚಿತ ಗದ್ಯಭಾಗ ಅಭ್ಯಾಸ", "ಪಠ್ಯಪುಸ್ತಕದ ಹೊರಗಿನ 5 ಸಾಲಿನ ಹೊಸ ಪ್ಯಾರಾ ನೀಡಿ ಲಿಖಿತ ಉತ್ತರಗಳನ್ನು ಬರೆಯಿಸುವುದು.", "ಹೊಸ ಪ್ಯಾರಾ", "ಲಿಖಿತ ಗ್ರಹಿಕೆ"],
+      ["LO-2 ಅರ್ಥಗ್ರಹಣ ಮೌಲ್ಯಮಾಪನ", "ಹೊಸ ಪ್ಯಾರಾ ಆಧರಿಸಿ ಮೌಖಿಕ (3-6) ಮತ್ತು ಲಿಖಿತ ಪ್ರಶ್ನೋತ್ತರಗಳ ಅಂತಿಮ ಪರಿಶೀಲನೆ.", "ಮೌಲ್ಯಮಾಪನ ಹಾಳೆ", "LO-2 ಸಾಧನೆ"]
+    ],
+    lo3: [
+      ["ವಾಕ್ಯ ರಚನೆಯ ನಿಯಮ (ಕರ್ತೃ-ಕರ್ಮ-ಕ್ರಿಯೆ)", "ಪದಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿ ಅರ್ಥಪೂರ್ಣ ವಾಕ್ಯ ರಚಿಸುವ ವಿಧಾನ ತಿಳಿಸುವುದು.", "ಪದ ಕಾರ್ಡ್‌ಗಳು", "ವಾಕ್ಯ ರಚನೆ"],
+      ["ಅಸ್ತವ್ಯಸ್ತ ಪದಗಳಿಂದ 1 ವಾಕ್ಯ", "ಕೊಟ್ಟಿರುವ ಪದಗಳನ್ನು (ಉದಾ: 'ಇದೆ / ಸಿಹಿ / ಮಾವು') ಸರಿಯಾಗಿ ಜೋಡಿಸಿ ಸ್ವತಃ 1 ವಾಕ್ಯ ಬರೆಯುವುದು.", "ಕಪ್ಪುಹಲಗೆ", "ಸ್ವತಃ 1 ವಾಕ್ಯ"],
+      ["ಚಿತ್ರ ನೋಡಿ ಸ್ವತಃ 1 ವಾಕ್ಯ", "ಒಂದು ಪರಿಚಿತ ವಸ್ತು ಅಥವಾ ಪ್ರಾಣಿಯ ಚಿತ್ರ ತೋರಿಸಿ ಅದರ ಬಗ್ಗೆ ಸ್ವತಃ 1 ಸರಳ ವಾಕ್ಯ ಬರೆಯಿಸುವುದು.", "ಚಿತ್ರ ಕಾರ್ಡ್", "ದೃಶ್ಯ ಬರಹ"],
+      ["ನನ್ನ ಪರಿಚಯ (ಸ್ವತಃ 2 ವಾಕ್ಯ)", "ವಿದ್ಯಾರ್ಥಿಗಳು ತಮ್ಮ ಹೆಸರು, ತರಗತಿ ಮತ್ತು ಊರಿನ ಬಗ್ಗೆ ಸ್ವತಃ 2 ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಬರೆಯುವುದು.", "ನೋಟ್‌ಬುಕ್", "ಸ್ವತಃ 2 ವಾಕ್ಯ"],
+      ["ಖಾಲಿ ಜಾಗ ತುಂಬಿ ವಾಕ್ಯ ಪೂರ್ಣ", "ಸಂದರ್ಭಕ್ಕೆ ತಕ್ಕ ಕ್ರಿಯಾಪದ ಮತ್ತು ನಾಮಪದ ಬಳಸಿ ಅಪೂರ್ಣ ವಾಕ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸುವುದು.", "ಕಾರ್ಯಹಾಳೆ", "ವ್ಯಾಕರಣ ನಿಖರತೆ"],
+      ["ವಿರಾಮಚಿಹ್ನೆಗಳ ಬಳಕೆ", "ವಾಕ್ಯದ ಕೊನೆಯಲ್ಲಿ ಪೂರ್ಣವಿರಾಮ (.), ಪ್ರಶ್ನಾರ್ಥಕ ಚಿಹ್ನೆ (?) ಬಳಸುವ ಅಭ್ಯಾಸ.", "ಚಿಹ್ನೆ ಚಾರ್ಟ್", "ಬರಹ ಶುದ್ಧತೆ"],
+      ["ನನ್ನ ಕುಟುಂಬ (ಸ್ವತಃ 3 ವಾಕ್ಯ)", "ಕುಟುಂಬದ ಸದಸ್ಯರ ಬಗ್ಗೆ ಸ್ವತಃ 3 ಸರಳ ಮತ್ತು ಅರ್ಥಪೂರ್ಣ ವಾಕ್ಯಗಳನ್ನು ಬರೆಯುವುದು.", "ಪದ ಕೋಶ", "ಸ್ವತಃ 3 ವಾಕ್ಯ"],
+      ["ಪದ ಸರಪಳಿಯಿಂದ 3-4 ವಾಕ್ಯ", "ಕೊಟ್ಟಿರುವ 4-5 ಪದಗಳನ್ನು (ಮಳೆ, ಛತ್ರಿ, ಶಾಲೆ, ಗೆಳೆಯ) ಬಳಸಿ 3-4 ವಾಕ್ಯಗಳ ಸಣ್ಣ ಪ್ರಸಂಗ ಬರೆಯುವುದು.", "ಪದ ಪಟ್ಟಿ", "ಸೃಜನಶೀಲತೆ"],
+      ["ಮೌಖಿಕ ವಾಕ್ಯ ರಚನೆ (8-10 ವಾಕ್ಯ)", "ಬರೆಯುವ ಮುನ್ನ ತಮ್ಮ ದಿನಚರಿಯ ಬಗ್ಗೆ ಮೌಖಿಕವಾಗಿ 8 ರಿಂದ 10 ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಹೇಳುವ ಅಭ್ಯಾಸ.", "ಮೌಖಿಕ ಚರ್ಚೆ", "ಮೌಖಿಕ (8-10)"],
+      ["ಚಿತ್ರ ವರ್ಣನೆ (4 ವಾಕ್ಯಗಳು)", "ಉದ್ಯಾನವನ ಅಥವಾ ಶಾಲಾ ಆಟದ ಮೈದಾನದ ಚಿತ್ರ ನೋಡಿ ಸ್ವತಃ 4 ವಾಕ್ಯಗಳನ್ನು ಬರೆಯುವುದು.", "ದೃಶ್ಯ ಚಾರ್ಟ್", "ವೀಕ್ಷಣಾ ಬರಹ"],
+      ["ನನ್ನ ನೆಚ್ಚಿನ ಪ್ರಾಣಿ/ಹಣ್ಣು (5 ವಾಕ್ಯ)", "ಗುಣವಾಚಕ ಪದಗಳನ್ನು (ಕೆಂಪು, ಸಿಹಿ, ದೊಡ್ಡ) ಬಳಸಿ ನೆಚ್ಚಿನ ಪ್ರಾಣಿ ಅಥವಾ ಹಣ್ಣಿನ ಬಗ್ಗೆ 5 ವಾಕ್ಯ ಬರೆಯುವುದು.", "ನೈಜ ವಸ್ತುಗಳು", "ಸ್ವತಃ 3-5 ವಾಕ್ಯ"],
+      ["ದೈನಂದಿನ ದಿನಚರಿ (3-5 ವಾಕ್ಯ)", "ಇಂದು ಶಾಲೆಯಲ್ಲಿ ಕಲಿತ ಮತ್ತು ಮಾಡಿದ ಕೆಲಸಗಳ ಬಗ್ಗೆ 3 ರಿಂದ 5 ವಾಕ್ಯಗಳಲ್ಲಿ ದಿನಚರಿ ಬರೆಯುವುದು.", "ದಿನಚರಿ ಪುಸ್ತಕ", "ಬರವಣಿಗೆ ಅಭ್ಯಾಸ"],
+      ["ಚಿತ್ರ ಸರಣಿ ಕಥೆ ಬರಹ", "4 ಕ್ರಮಬದ್ಧ ಚಿತ್ರಗಳನ್ನು ನೋಡಿ ಪ್ರತಿ ಚಿತ್ರಕ್ಕೆ 1 ವಾಕ್ಯದಂತೆ 4 ವಾಕ್ಯಗಳ ಸಣ್ಣ ಕಥೆ ಬರೆಯುವುದು.", "ಚಿತ್ರ ಸರಣಿ", "ಕಥಾ ಕ್ರಮ"],
+      ["ಜೋಡಿ ತಿದ್ದುಪಡಿ (Peer Editing)", "ವಿದ್ಯಾರ್ಥಿಗಳು ಪರಸ್ಪರ ನೋಟ್‌ಬುಕ್ ಬದಲಿಸಿಕೊಂಡು ಕಾಗುಣಿತ ಮತ್ತು ವಾಕ್ಯ ದೋಷಗಳನ್ನು ಸರಿಪಡಿಸುವುದು.", "ಪರಿಶೀಲನಾ ಪಟ್ಟಿ", "ಸ್ವಯಂ ತಿದ್ದುಪಡಿ"],
+      ["LO-3 ಸ್ವತಂತ್ರ ಬರಹ ಮೌಲ್ಯಮಾಪನ", "ಕೊಟ್ಟಿರುವ ವಿಷಯದ ಮೇಲೆ ಸ್ವತಃ 3-5 ವಾಕ್ಯ ಬರೆಯುವುದು ಮತ್ತು 8-10 ವಾಕ್ಯ ಮೌಖಿಕವಾಗಿ ಹೇಳುವುದು.", "ಬರಹ ರೂಬ್ರಿಕ್", "LO-3 ಸಾಧನೆ"]
+    ],
+    lo4: [
+      ["ಶಿಷ್ಟಾಚಾರ ಮತ್ತು ಶುಭಾಶಯಗಳು", "ನಮಸ್ಕಾರ, ಶುಭೋದಯ, ಧನ್ಯವಾದಗಳು, ದಯವಿಟ್ಟು, ಕ್ಷಮಿಸಿ ಎಂಬ ಪದಗಳನ್ನು ದಿನನಿತ್ಯ ಬಳಸುವ ಅಭ್ಯಾಸ.", "ಶಿಷ್ಟಾಚಾರ ಚಾರ್ಟ್", "ವಿನಯ ಸಂವಹನ"],
+      ["ಸ್ವಯಂ ಪರಿಚಯ (ಮೌಖಿಕ)", "ತರಗತಿಯ ಮುಂದೆ ನಿಂತು ತಮ್ಮ ಬಗ್ಗೆ 5-6 ವಾಕ್ಯಗಳಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡುವುದು.", "ಪರಿಚಯ ಕಾರ್ಡ್", "ಆತ್ಮವಿಶ್ವಾಸ"],
+      ["ತರಗತಿಯ ಅಗತ್ಯಗಳು ಮತ್ತು ಅನುಮತಿ", "'ಗುರುಗಳೇ, ನಾನು ಒಳಗೆ ಬರಬಹುದೇ?', 'ನೀರು ಕುಡಿಯಲು ಹೋಗಬಹುದೇ?' ಎಂಬ ಸರಳ ಸಂಭಾಷಣೆ.", "ತರಗತಿ ಸಂವಾದ", "ಕೇಳಿದಾಗ/ಬಳಕೆ"],
+      ["ಪ್ರಶ್ನೆಗಳಿಗೆ ಸ್ಪಂದಿಸುವುದು", "ಶಿಕ್ಷಕರು ಕೇಳುವ ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ('ನೀನು ಹೇಗಿದ್ದೀಯಾ?', 'ನಿನ್ನ ಊರು ಯಾವುದು?') ಪೂರ್ಣ ವಾಕ್ಯದಲ್ಲಿ ಉತ್ತರಿಸುವುದು.", "ಮೌಖಿಕ ಅಭ್ಯಾಸ", "ಕೇಳಿದಾಗ ಮಾತನಾಡು"],
+      ["ಗೆಳೆಯರೊಂದಿಗೆ ದೈನಂದಿನ ಮಾತುಕತೆ", "ರಜಾದಿನ, ಆಟ ಅಥವಾ ಇಷ್ಟದ ತಿಂಡಿಯ ಬಗ್ಗೆ ಇಬ್ಬರು ಗೆಳೆಯರು 2 ನಿಮಿಷ ಕನ್ನಡದಲ್ಲಿ ಸಂಭಾಷಿಸುವುದು.", "ಜೋಡಿ ಚಟುವಟಿಕೆ", "ಸಹಜ ಮಾತು"],
+      ["ಪಾತ್ರಾಭಿನಯ: ನಮ್ಮ ಮಾರುಕಟ್ಟೆ", "ಅಂಗಡಿಯವನು ಮತ್ತು ಗ್ರಾಹಕನಾಗಿ ತರಕಾರಿ/ಪುಸ್ತಕ ಖರೀದಿಸುವ ದೈನಂದಿನ ಕನ್ನಡ ಸಂಭಾಷಣೆ.", "ಆಟದ ಹಣ/ವಸ್ತು", "ದಿನನಿತ್ಯದ ಬಳಕೆ"],
+      ["ಪಾತ್ರಾಭಿನಯ: ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಸಂವಾದ", "ವೈದ್ಯರು ಮತ್ತು ರೋಗಿಯ ನಡುವಿನ ಸರಳ ಸಂಭಾಷಣೆಯನ್ನು ತರಗತಿಯಲ್ಲಿ ಅಭಿನಯಿಸುವುದು.", "ಸಂವಾದ ಪಟ್ಟಿ", "ಸಂದರ್ಭೋಚಿತ ಭಾಷೆ"],
+      ["ದಾರಿ ಮತ್ತು ವಿಳಾಸ ಕೇಳುವುದು", "ಹೊಸ ಊರಿನಲ್ಲಿ ಅಪರಿಚಿತರಿಗೆ ವಿನಯದಿಂದ ವಿಳಾಸ ಅಥವಾ ದಾರಿ ಕೇಳುವ ಸಂಭಾಷಣೆ ಅಭ್ಯಾಸ.", "ಊರಿನ ನಕ್ಷೆ", "ಸಾಮಾಜಿಕ ಸಂವಹನ"],
+      ["ದೂರವಾಣಿ (ಫೋನ್) ಸಂಭಾಷಣೆ", "ಸಂಬಂಧಿಕರು ಅಥವಾ ಶಿಕ್ಷಕರೊಂದಿಗೆ ಫೋನ್‌ನಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಮತ್ತು ಮಿತವಾಗಿ ಮಾತನಾಡುವ ಅಭ್ಯಾಸ.", "ಆಟದ ಫೋನ್", "ಶ್ರವಣ-ಸಂಭಾಷಣೆ"],
+      ["ವಸ್ತು ತೋರಿಸಿ ಮಾತನಾಡಿ (Show & Tell)", "ಯಾವುದಾದರೂ ಒಂದು ವಸ್ತು (ಪೆನ್ನು, ಎಲೆ, ಪುಸ್ತಕ) ಹಿಡಿದು ಅದರ ಬಗ್ಗೆ 1 ನಿಮಿಷ ನಿರರ್ಗಳವಾಗಿ ಮಾತನಾಡುವುದು.", "ದೈನಂದಿನ ವಸ್ತು", "ಸ್ವಯಂಪ್ರೇರಿತ ಮಾತು"],
+      ["ಅನುಭವ ಹಂಚಿಕೆ (ಸಂತೋಷದ ದಿನ)", "ಮನೆಯಲ್ಲಿ ಅಥವಾ ಶಾಲೆಯಲ್ಲಿ ನಡೆದ ಒಂದು ಮರೆಯಲಾಗದ ಘಟನೆಯನ್ನು ತರಗತಿಯಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳುವುದು.", "ಗುಂಪು ವೃತ್ತ", "ನಿರಂತರ ಅಭಿವ್ಯಕ್ತಿ"],
+      ["ಸಂದರ್ಶನ ಚಟುವಟಿಕೆ (ವರದಿಗಾರ ಆಟ)", "ಒಬ್ಬ ವಿದ್ಯಾರ್ಥಿ ವರದಿಗಾರನಾಗಿ ಇನ್ನೊಬ್ಬ ವಿದ್ಯಾರ್ಥಿಯ ಹವ್ಯಾಸಗಳ ಬಗ್ಗೆ 4-5 ಪ್ರಶ್ನೆ ಕೇಳುವುದು.", "ಪ್ರಶ್ನಾವಳಿ", "ಸಂವಾದ ಕೌಶಲ್ಯ"],
+      ["ಭಾವನೆ ಮತ್ತು ಅಭಿಪ್ರಾಯ ವ್ಯಕ್ತಪಡಿಸುವಿಕೆ", "ಸಂತೋಷ, ಬೇಸರ, ಆಶ್ಚರ್ಯಗಳನ್ನು ಸೂಕ್ತ ಕನ್ನಡ ಪದಗಳಲ್ಲಿ ಮತ್ತು ಧ್ವನಿಯಲ್ಲಿ ವ್ಯಕ್ತಪಡಿಸುವುದು.", "ಭಾವನಾ ಕಾರ್ಡ್", "ಭಾವನಾತ್ಮಕ ಭಾಷೆ"],
+      ["ಔಪಚಾರಿಕ ವಿನಂತಿ / ಗುಂಪು ಚರ್ಚೆ", "'ಸ್ವಚ್ಛ ಶಾಲೆ', 'ಗಿಡ ನೆಡಿ' ವಿಷಯದ ಮೇಲೆ ಗುಂಪು ಚರ್ಚೆ ಮತ್ತು ಮುಖ್ಯೋಪಾಧ್ಯಾಯರಿಗೆ ವಿನಂತಿ ಸಲ್ಲಿಸುವುದು.", "ವಿಷಯ ಚೀಟಿ", "ಔಪಚಾರಿಕ ಬಳಕೆ"],
+      ["LO-4 ಸಂವಹನ ಮೌಲ್ಯಮಾಪನ", "ಕೇಳಿದಾಗ/ಹೇಳಿದಾಗ ಮಾತ್ರ ಬಳಸುವರೋ ಅಥವಾ ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಸಹಜವಾಗಿ ಕನ್ನಡ ಬಳಸುವರೋ ಎಂಬ ವೀಕ್ಷಣೆ.", "ವೀಕ್ಷಣಾ ಪಟ್ಟಿ", "LO-4 ಸಾಧನೆ"]
+    ]
+  };
+
+  /* ---------- CLASS-WISE DIFFERENTIATION ---------- */
+  function getClassProfile(cls) {
+    if (cls <= 5) {
+      return {
+        level: "ಪ್ರಾಥಮಿಕ ಹಂತ (ತರಗತಿ 4-5)",
+        strategy: "4 ಮತ್ತು 5ನೇ ತರಗತಿಯವರಿಗೆ ಚಿತ್ರಕಾರ್ಡ್, ಆಟಗಳು, ಕಥೆಗಳು ಮತ್ತು ಮೌಖಿಕ ಅಭ್ಯಾಸಕ್ಕೆ ಹೆಚ್ಚು ಒತ್ತು ನೀಡಬೇಕು. ನೇರ ಉತ್ತರ ಹುಡುಕುವುದು, 3-4 ಪದಗಳ ಸರಳ ವಾಕ್ಯ ಬರೆಯುವುದು ಮತ್ತು ಪರಿಚಿತ ಸನ್ನಿವೇಶಗಳಲ್ಲಿ ಮಾತನಾಡುವುದನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿಸಬೇಕು.",
+        adaptNote: "ಸರಳ ಪದಗಳು, ದೊಡ್ಡ ಅಕ್ಷರಗಳು, ಚಿತ್ರಗಳ ನೆರವು ಮತ್ತು ನೇರ ಪ್ರಶ್ನೆಗಳನ್ನು ಬಳಸಿ."
+      };
+    } else if (cls <= 8) {
+      return {
+        level: "ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಹಂತ (ತರಗತಿ 6-8)",
+        strategy: "6 ರಿಂದ 8ನೇ ತರಗತಿಯವರಿಗೆ ಕಲಿಕಾ ಮಟ್ಟದ ಗುಂಪುಗಳನ್ನು (Ability Grouping) ಮಾಡಿ, ಪಠ್ಯಪುಸ್ತಕದ ಪ್ಯಾರಾಗಳು, ಪತ್ರಿಕಾ ಸುದ್ದಿಗಳು, ಜೋಡಿ ಓದು, 4-5 ವಾಕ್ಯಗಳ ಅನುಭವ ಬರಹ ಮತ್ತು ಸಂದರ್ಶನ ಚಟುವಟಿಕೆಗಳನ್ನು ನಡೆಸಬೇಕು.",
+        adaptNote: "ಪಠ್ಯಪುಸ್ತಕದ ಸಂದರ್ಭ, ಸುದ್ದಿ ತುಣುಕು, ಅನುಮಾನ ಪ್ರಶ್ನೆ ಮತ್ತು ಗುಂಪು ಕಾರ್ಯ ನೀಡಿ."
+      };
+    } else {
+      return {
+        level: "ಪ್ರೌಢ ಹಂತ (ತರಗತಿ 9-10)",
+        strategy: "9 ಮತ್ತು 10ನೇ ತರಗತಿಯ FLN ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಗೌರವಯುತ ಹಾಗೂ ವೇಗದ ಪರಿಹಾರ ಬೋಧನೆ ನಡೆಸಬೇಕು. ಆಳವಾದ ಕಾರಣ ('ಏಕೆ?'), ಪರಿಣಾಮಕಾರಿ 5 ವಾಕ್ಯಗಳ ಸ್ವಂತ ಅಭಿಪ್ರಾಯ ಬರಹ ಮತ್ತು ಔಪಚಾರಿಕ ಸಂವಹನಕ್ಕೆ ಒತ್ತು ನೀಡಬೇಕು.",
+        adaptNote: "ವೈಚಾರಿಕ ಪ್ಯಾರಾ, ಸಂಪಾದಕೀಯ ಲೇಖನ, ಸ್ವಂತ ಅಭಿಪ್ರಾಯ ಬರಹ ಮತ್ತು ಔಪಚಾರಿಕ ಸಂವಾದ ಬಳಸಿ."
+      };
+    }
+  }
+
+  let selectedLO = "all";
+
+  /* ---------- INIT LO TABS ---------- */
+  function initTabs() {
+    const container = document.getElementById("sgkanfln26-loTabs");
+    let html = `<button type="button" class="sgkanfln26-tab sgkanfln26-active" data-lo="all" onclick="sgkanfln26_selectLO('all')">ಎಲ್ಲಾ ಕಲಿಕಾ ಫಲಗಳು (LO-1 ರಿಂದ LO-4)</button>`;
+    loKeys.forEach(k => {
+      html += `<button type="button" class="sgkanfln26-tab" data-lo="${k}" onclick="sgkanfln26_selectLO('${k}')">${LOs[k].short}</button>`;
+    });
+    container.innerHTML = html;
+    sgkanfln26_selectLO("all");
+  }
+
+  window.sgkanfln26_selectLO = function(lo) {
+    selectedLO = lo;
+    document.querySelectorAll("#sgkanfln26-loTabs .sgkanfln26-tab").forEach(btn => {
+      btn.classList.toggle("sgkanfln26-active", btn.getAttribute("data-lo") === lo);
+    });
+    const descBox = document.getElementById("sgkanfln26-loDesc");
+    if (lo === "all") {
+      descBox.innerHTML = `<b>ಸಮಗ್ರ ಕ್ರಿಯಾ ಯೋಜನೆ (LO-1 ರಿಂದ LO-4):</b> ಆಯ್ಕೆಮಾಡಿದ ದಿನಗಳನ್ನು ಸಮಾನವಾಗಿ ವಿಂಗಡಿಸಿ ಓದುವ ಹಂತ (LO-1), ಉತ್ತರಿಸುವ ಹಂತ (LO-2), ಬರೆಯುವ ಹಂತ (LO-3) ಮತ್ತು ಮಾತನಾಡುವ ಹಾಗೂ ಬಳಸುವ ಹಂತ (LO-4) ಎಲ್ಲವನ್ನೂ ಒಳಗೊಂಡ ದಿನವಾರು ಯೋಜನೆ ತಯಾರಿಸಲಾಗುತ್ತದೆ.`;
+    } else {
+      descBox.innerHTML = `<b>${toEngNums(LOs[lo].title)}</b><br><span style="color:#475569;font-size:0.94rem;"><b>ಹಂತಗಳು:</b> ${toEngNums(LOs[lo].stages)}<br><b>ಉದ್ದೇಶ:</b> ${toEngNums(LOs[lo].goal)}</span>`;
+    }
+  };
+
+  /* ---------- BUILD DAY-WISE LIST FOR SELECTED DAYS ---------- */
+  function buildDayList(loKey, totalDays) {
+    const base = activitiesDB[loKey];
+    const result = [];
+    const extraActs = [
+      ["ಪರಿಹಾರ ಬೋಧನೆ ಮತ್ತು ಪುನರಾವರ್ತನೆ", "ಹಿಂದಿನ ದಿನಗಳಲ್ಲಿ ಕಠಿಣವೆನಿಸಿದ ಅಂಶಗಳನ್ನು ಸಣ್ಣ ಗುಂಪುಗಳಲ್ಲಿ ಶಿಕ್ಷಕರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಪುನರಾವರ್ತಿಸುವುದು.", "ಅಭ್ಯಾಸ ಪುಸ್ತಕ & ಕಾರ್ಡ್", "ದೋಷ ನಿವಾರಣೆ"],
+      ["ಸಹಪಾಠಿ ಕಲಿಕೆ (Peer Learning)", "ಮುಂದುವರಿದ ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ FLN ವಿದ್ಯಾರ್ಥಿಗಳ ಜೋಡಿ ಮಾಡಿ ಓದು, ಬರಹ ಮತ್ತು ಸಂವಾದ ಅಭ್ಯಾಸ.", "ಜೋಡಿ ಕಾರ್ಯಹಾಳೆ", "ಪರಸ್ಪರ ಸಹಕಾರ"],
+      ["ಭಾಷಾ ಆಟಗಳು ಮತ್ತು ಚಟುವಟಿಕೆ", "ಪದ ಅಂತ್ಯಾಕ್ಷರಿ, ಬಿಂಗೊ, ಪಾತ್ರಾಭಿನಯಗಳ ಮೂಲಕ ಕಲಿಕಾ ಫಲವನ್ನು ದೃಢಪಡಿಸುವುದು.", "ಫ್ಲ್ಯಾಶ್‌ಕಾರ್ಡ್", "ಸಕ್ರಿಯ ಭಾಗವಹಿಸುವಿಕೆ"],
+      ["ವೈಯಕ್ತಿಕ ಪ್ರಗತಿ ಪರಿಶೀಲನೆ", "ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯ ಪ್ರಗತಿಯನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಗಮನಿಸಿ ಪ್ರಗತಿ ವಹಿಯಲ್ಲಿ ದಾಖಲಿಸುವುದು.", "ಪ್ರಗತಿ ವಹಿ", "ನಿರಂತರ ಮೌಲ್ಯಮಾಪನ"],
+      ["ಸಮಗ್ರ ಅಭ್ಯಾಸ ಮತ್ತು ದೃಢೀಕರಣ", "ಮೌಖಿಕ ಮತ್ತು ಲಿಖಿತ ಎರಡೂ ಕೌಶಲ್ಯಗಳ ಒಟ್ಟು ಅಭ್ಯಾಸ ನೀಡಿ ಮುಂದಿನ ಹಂತಕ್ಕೆ ಸಿದ್ಧಗೊಳಿಸುವುದು.", "ಅಭ್ಯಾಸ ಹಾಳೆ", "ಸಾಮರ್ಥ್ಯ ದೃಢೀಕರಣ"]
+    ];
+
+    for (let i = 0; i < totalDays; i++) {
+      if (i < base.length) {
+        result.push({ lo: loKey, act: base[i] });
+      } else {
+        const cycleIdx = (i - base.length) % extraActs.length;
+        result.push({ lo: loKey, act: extraActs[cycleIdx] });
+      }
+    }
+    return result;
+  }
+
+  /* ---------- GENERATE ACTION PLAN ---------- */
+  window.sgkanfln26_generatePlan = function() {
+    const school = toEngNums(document.getElementById("sgkanfln26-school").value.trim()) || "ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ";
+    const teacher = toEngNums(document.getElementById("sgkanfln26-teacher").value.trim()) || "ವಿಷಯ ಶಿಕ್ಷಕರು";
+    const cls = parseInt(document.getElementById("sgkanfln26-class").value, 10);
+    const totalDays = parseInt(document.getElementById("sgkanfln26-days").value, 10);
+    const fromDate = toEngNums(document.getElementById("sgkanfln26-from").value) || "____-__-__";
+    const toDate = toEngNums(document.getElementById("sgkanfln26-to").value) || "____-__-__";
+
+    const profile = getClassProfile(cls);
+    let planRows = [];
+
+    if (selectedLO === "all") {
+      const baseCount = Math.floor(totalDays / 4);
+      let remainder = totalDays % 4;
+      loKeys.forEach(k => {
+        let countForLO = baseCount + (remainder > 0 ? 1 : 0);
+        if (remainder > 0) remainder--;
+        if (countForLO > 0) {
+          planRows = planRows.concat(buildDayList(k, countForLO));
+        }
+      });
+    } else {
+      planRows = buildDayList(selectedLO, totalDays);
+    }
+
+    const loHeadingText = selectedLO === "all"
+      ? "ಎಲ್ಲಾ FLN ಕನ್ನಡ ಕಲಿಕಾ ಫಲಗಳು (LO-1 ರಿಂದ LO-4)"
+      : LOs[selectedLO].title;
+
+    let html = `
+      <div class="sgkanfln26-doc-header">
+        <h2 style="color:#0f172a; margin:0; font-size:1.45rem;">FLN ಕನ್ನಡ ದಿನವಾರು ಕ್ರಿಯಾ ಯೋಜನೆ (${totalDays} ದಿನಗಳು)</h2>
+        <h3 style="margin:6px 0 0; color:#334155; font-size:1.15rem;">${school}</h3>
+        <div class="sgkanfln26-doc-meta">
+          <div><b>ವಿಷಯ:</b> ಕನ್ನಡ (FLN)</div>
+          <div><b>ತರಗತಿ:</b> Class ${cls} (${profile.level})</div>
+          <div><b>ವಿಷಯ ಶಿಕ್ಷಕರು:</b> ${teacher}</div>
+          <div><b>ಅವಧಿ:</b> ${fromDate} ರಿಂದ ${toDate} (${totalDays} ದಿನ)</div>
+        </div>
+      </div>
+
+      <div class="sgkanfln26-strategy">
+        <b>ಗುರಿ ಕಲಿಕಾ ಫಲ (Target LO):</b> ${toEngNums(loHeadingText)}<br>
+        <b>Class ${cls} ಬೋಧನಾ ತಂತ್ರ:</b> ${toEngNums(profile.strategy)}
+      </div>
+
+      <div class="sgkanfln26-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:10%; text-align:center;">ದಿನ</th>
+              <th style="width:17%;">ಕಲಿಕಾ ಫಲ</th>
+              <th style="width:21%;">ಚಟುವಟಿಕೆಯ ಹೆಸರು</th>
+              <th style="width:34%;">ವಿವರವಾದ ಅನುಷ್ಠಾನ (Class ${cls})</th>
+              <th style="width:18%;">ಸಾಮಗ್ರಿ &amp; ಮೌಲ್ಯಮಾಪನ</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    planRows.forEach((item, idx) => {
+      const loLabel = item.lo.toUpperCase().replace("LO", "LO-");
+      const act = item.act;
+      html += `
+        <tr>
+          <td style="text-align:center; font-weight:700;">Day ${idx + 1}</td>
+          <td><span class="sgkanfln26-badge">${loLabel}</span><br><span style="font-size:0.84rem; color:#475569;">${toEngNums(LOs[item.lo].short.split(": ")[1])}</span></td>
+          <td><b>${toEngNums(act[0])}</b></td>
+          <td>${toEngNums(act[1])}<br><span style="font-size:0.84rem; color:#475569;"><i>Class ${cls} ಸೂಚನೆ: ${toEngNums(profile.adaptNote)}</i></span></td>
+          <td><b>ಸಾಮಗ್ರಿ:</b> ${toEngNums(act[2])}<br><b>ಮೌಲ್ಯಮಾಪನ:</b> ${toEngNums(act[3])}</td>
+        </tr>
+      `;
+    });
+
+    html += `
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgkanfln26-ref-box">
+        <h4 style="margin:0 0 8px; color:#0f172a; font-size:1.02rem;">ಆಧಾರ ಸಾಮಗ್ರಿಗಳು, ಶೈಕ್ಷಣಿಕ ಪುಸ್ತಕಗಳು ಮತ್ತು ಬೋಧನೋಪಕರಣಗಳು (TLM)</h4>
+        <ul>
+          <li><b>ಪಠ್ಯಪುಸ್ತಕಗಳು:</b> ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪಠ್ಯಕ್ರಮದ Class ${cls} ಕನ್ನಡ ಪಠ್ಯಪುಸ್ತಕ (KTBS - ಸವಿ ಕನ್ನಡ / ಸಿರಿ ಕನ್ನಡ / ತಿಂಗಳ ಬೆಳಕು) ಮತ್ತು ಪೂರಕ ಓದಿನ ಪುಸ್ತಕಗಳು.</li>
+          <li><b>ಕಥಾ ಮತ್ತು ಅಭ್ಯಾಸ ಪುಸ್ತಕಗಳು:</b> ಪಂಚತಂತ್ರ, ಈಸೋಪನ ಕಥೆಗಳು, ಪ್ರಥಮ್ ಬುಕ್ಸ್ (StoryWeaver ಹಂತ 1 &amp; 2), ನಲಿ-ಕಲಿ ಕನ್ನಡ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ನಿಪುಣ್ ಭಾರತ್ FLN ಕನ್ನಡ ಅಭ್ಯಾಸ ಪುಸ್ತಿಕೆ.</li>
+          <li><b>ಬೋಧನೋಪಕರಣಗಳು (TLM):</b> ಕನ್ನಡ ವರ್ಣಮಾಲೆ, ಕಾಗುಣಿತ ಮತ್ತು ಸಜಾತಿ-ವಿಜಾತಿ ಒತ್ತಕ್ಷರ ಚಾರ್ಟ್‌ಗಳು, 'ಯಾರು-ಏನು-ಎಲ್ಲಿ-ಏಕೆ' ಕಾರ್ಯಹಾಳೆಗಳು, ಚಿತ್ರ ಸರಣಿ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಸಂವಾದ ಚೀಟಿಗಳು.</li>
+          <li><b>ಡಿಜಿಟಲ್ ಸಂಪನ್ಮೂಲಗಳು:</b> ದೀಕ್ಷಾ ಆ್ಯಪ್ (DIKSHA App) ಕನ್ನಡ FLN ವಿಡಿಯೋಗಳು ಮತ್ತು SmartGuruji ಪರಿಹಾರ ಬೋಧನಾ ಕಾರ್ಯಹಾಳೆಗಳು.</li>
+        </ul>
+      </div>
+
+      <div class="sgkanfln26-sign-row">
+        <div>ದಿನಾಂಕ: ${fromDate}</div>
+        <div>ವಿಷಯ ಶಿಕ್ಷಕರ ಸಹಿ</div>
+        <div>ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ</div>
+      </div>
+    `;
+
+    document.getElementById("sgkanfln26-plan-content").innerHTML = toEngNums(html);
+    const wrap = document.getElementById("sgkanfln26-plan-wrap");
+    wrap.classList.remove("sgkanfln26-hidden");
+    wrap.scrollIntoView({ behavior: "smooth" });
+  };
+
+  /* ---------- RESET ---------- */
+  window.sgkanfln26_reset = function() {
+    document.getElementById("sgkanfln26-school").value = "";
+    document.getElementById("sgkanfln26-teacher").value = "";
+    document.getElementById("sgkanfln26-class").value = "6";
+    document.getElementById("sgkanfln26-days").value = "15";
+    document.getElementById("sgkanfln26-from").value = "";
+    document.getElementById("sgkanfln26-to").value = "";
+    document.getElementById("sgkanfln26-plan-content").innerHTML = "";
+    document.getElementById("sgkanfln26-plan-wrap").classList.add("sgkanfln26-hidden");
+    sgkanfln26_selectLO("all");
+  };
+
+  /* ---------- CLEAN A4 PDF PRINT (IFRAME ISOLATION) ---------- */
+  window.sgkanfln26_printPlan = function() {
+    const wrap = document.getElementById("sgkanfln26-plan-wrap");
+    if (!wrap || wrap.classList.contains("sgkanfln26-hidden") || !wrap.innerText.trim()) {
+      alert("ದಯವಿಟ್ಟು ಮೊದಲು ಕ್ರಿಯಾ ಯೋಜನೆಯನ್ನು ತಯಾರಿಸಿ.");
+      return;
+    }
+
+    const content = document.getElementById("sgkanfln26-plan-content").innerHTML;
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
+
+    const win = iframe.contentWindow;
+    win.document.open();
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="kn">
+      <head>
+        <meta charset="UTF-8">
+        <title>SmartGuruji - FLN Kannada Action Plan</title>
+        <style>
+          html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          body { font-family: "Noto Sans Kannada", "Nirmala UI", "Tunga", "Segoe UI", Arial, sans-serif; color: #1e293b; line-height: 1.55; margin: 0; padding: 10px; background: #fff; }
+          * { box-sizing: border-box; }
+          .sgkanfln26-doc-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px; }
+          .sgkanfln26-doc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9 !important; padding: 10px; border-radius: 6px; font-size: 13px; margin-top: 10px; text-align: left; }
+          .sgkanfln26-strategy { background: #fffbeb !important; border-left: 4px solid #d97706; padding: 10px 12px; border-radius: 4px; margin-bottom: 14px; font-size: 13px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12.5px; page-break-inside: auto; }
+          tr { page-break-inside: avoid; page-break-after: auto; }
+          thead { display: table-header-group; }
+          th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; vertical-align: top; }
+          th { background: #0f172a !important; color: #ffffff !important; }
+          tr:nth-child(even) td { background: #f8fafc !important; }
+          .sgkanfln26-badge { display: inline-block; background: #fee2e2 !important; color: #b91c1c !important; border-radius: 12px; padding: 2px 7px; font-size: 11px; font-weight: 700; }
+          .sgkanfln26-ref-box { margin-top: 16px; padding: 12px; background: #f8fafc !important; border: 1px dashed #94a3b8; border-radius: 6px; font-size: 12.5px; page-break-inside: avoid; }
+          .sgkanfln26-ref-box ul { margin: 6px 0 0; padding-left: 18px; }
+          .sgkanfln26-sign-row { display: flex; justify-content: space-between; margin-top: 34px; font-weight: 700; font-size: 13px; page-break-inside: avoid; }
+          .sgkanfln26-watermark { position: fixed; right: 16px; bottom: 10px; font-size: 14px; font-weight: 800; color: #64748b; opacity: 0.35; font-style: italic; z-index: 9999; font-family: Arial, sans-serif; }
+          @page { size: A4; margin: 14mm; }
+        </style>
+      </head>
+      <body>
+        <div class="sgkanfln26-watermark">SmartGuruji</div>
+        ${content}
+      </body>
+      </html>
+    `);
+    win.document.close();
+
+    setTimeout(() => {
+      win.focus();
+      win.print();
+      setTimeout(() => { document.body.removeChild(iframe); }, 1500);
+    }, 600);
+  };
+
+  initTabs();
+})();
+</script>
+</body>
+</html>
